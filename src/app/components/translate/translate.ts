@@ -25,7 +25,7 @@ export class Translate {
   onTextChange(value: string) {
     this.textChanged.next(value);
 
-    if (this.result.length === 0) {
+    if (this.text.length === 0) {
       this.result = this.text;
     }
 
@@ -33,11 +33,17 @@ export class Translate {
       .subscribe({
         next: (res: any) => {
           this.result = res.trans;
-          // console.log(res);
+          console.log(res);
         },
         error: (err) => {
           console.error(err);
         }
       });
   }
+  // ReverseText() {
+  //   const temp = this.text;
+  //   this.text = this.result;
+  //   this.result = temp;
+  //   this.onTextChange(temp);
+  // }
 }

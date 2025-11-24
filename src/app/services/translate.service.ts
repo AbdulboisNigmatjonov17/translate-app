@@ -6,7 +6,6 @@ import { HttpClient } from '@angular/common/http';
 })
 
 export class TranslateService {
-
     private url = 'https://google-translate113.p.rapidapi.com/api/v1/translator/text';
     private headers = {
         'x-rapidapi-key': '5d16ffcd01msh69c52e5ac73deaap1a3373jsn050cd05647d4',
