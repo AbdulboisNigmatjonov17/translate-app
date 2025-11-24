@@ -1,4 +1,5 @@
-.btnFrom, .btnTo{
+.btnFrom,
+.btnTo {
     background: none;
     border: none;
     font-size: 17px;
@@ -6,13 +7,17 @@
     cursor: pointer;
 
 }
-.btnFrom:hover, .btnTo:hover{
+
+.btnFrom:hover,
+.btnTo:hover {
     color: #48adff;
     text-decoration: underline;
     text-underline-offset: 10px;
     text-decoration-color: #48adff;
 }
-.btnFrom.active, .btnTo.active{
+
+.btnFrom.active,
+.btnTo.active {
     color: #48adff;
     text-decoration: underline;
     text-underline-offset: 10px;

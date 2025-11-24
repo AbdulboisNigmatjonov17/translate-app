@@ -22,7 +22,6 @@ export class TranslateService {
             text
         };
         // console.log(body);
-
         return this.http.post(this.url, body, { headers: this.headers });
     }
 }

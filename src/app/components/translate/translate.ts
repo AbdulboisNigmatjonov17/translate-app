@@ -2,13 +2,12 @@ import { TranslateService } from './../../services/translate.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-translate',
   standalone: true,
-  imports: [FormsModule, CommonModule, MatProgressSpinnerModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './translate.html',
   styleUrls: ['./translate.css']
 })
