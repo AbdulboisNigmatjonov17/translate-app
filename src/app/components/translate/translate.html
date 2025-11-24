@@ -1,0 +1,48 @@
+<div class=" flex flex-col justify-center items-center mt-[100px]">
+    <div class="min-w-[1000px] flex">
+        <div class="w-[50%] h-[50px] flex justify-start pl-5">
+            <div class="w-[300px] flex justify-between">
+                <button class="btnFrom" [class.active]="from==='auto'" (click)="from='auto'">
+                    Auto
+                </button>
+                <button class="btnFrom" [class.active]="from==='en'" (click)="from='en'">
+                    English
+                </button>
+                <button class="btnFrom" [class.active]="from==='uz'" (click)="from='uz'">
+                    Uzbek
+                </button>
+                <button class="btnFrom" [class.active]="from==='ru'" (click)="from='ru'">
+                    Russian
+                </button>
+                <button class="btnFrom" [class.active]="from==='fr'" (click)="from='fr'">
+                    French
+                </button>
+            </div>
+        </div>
+        <div class="w-[50%] h-[50px] flex justify-start pl-5">
+            <div class="w-[300px] flex justify-between">
+                <button class="btnTo" [class.active]="to==='en'" (click)="to='en'">
+                    English
+                </button>
+                <button class="btnTo" [class.active]="to==='uz'" (click)="to='uz'">
+                    Uzbek
+                </button>
+                <button class="btnTo" [class.active]="to==='ru'" (click)="to='ru'">
+                    Russian
+                </button>
+                <button class="btnTo" [class.active]="to==='fr'" (click)="to='fr'">
+                    French
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex gap-x-2 items-center">
+        <textarea type="text"  [(ngModel)]="text" rows="5" placeholder="Enter a text"
+            class="min-w-[500px] border border-gray-300 p-2.5 rounded-[10px]"></textarea>
+        <p class="border min-h-[140px] border-gray-300 min-w-[500px] p-2.5 rounded-[10px]">{{ result }}</p>
+    </div>
+    <button class="bg-[#48adff] mt-5 px-10 py-3 rounded-2xl text-white cursor-pointer hover:bg-blue-500"
+        (click)="doTranslate()">Translate</button>
+
+</div>
