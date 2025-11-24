@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-translate',
@@ -17,18 +18,22 @@ export class Translate {
   to = 'en';
   result = '';
 
+  private textChanged = new Subject<string>();
 
   constructor(private translateService: TranslateService) { }
 
-  doTranslate() {
-    if (!this.text.trim()) return;
+  onTextChange(value: string) {
+    this.textChanged.next(value);
 
+    if (this.result.length === 0) {
+      this.result = this.text;
+    }
 
     this.translateService.translateText(this.text, this.from, this.to)
       .subscribe({
         next: (res: any) => {
           this.result = res.trans;
-          console.log(res);
+          // console.log(res);
         },
         error: (err) => {
           console.error(err);
