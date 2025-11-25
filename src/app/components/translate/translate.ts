@@ -52,5 +52,4 @@ export class Translate {
 
     this.onTextChange();
   }
-
 }
