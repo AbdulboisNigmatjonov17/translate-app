@@ -1,36 +1,37 @@
 <div class=" flex flex-col justify-center items-center mt-[100px]">
     <div class="min-w-[1000px] flex">
-        <div class="w-[50%] h-[50px] flex justify-start pl-5">
+        <div class="w-[50%] h-[50px] flex justify-center">
             <div class="w-[300px] flex justify-between">
-                <button class="btnFrom" [class.active]="from==='auto'" (click)="from='auto'">
+                <button class="btnFrom" [class.active]="from()==='auto'" (click)="setFrom('auto')">
                     Auto
                 </button>
-                <button class="btnFrom" [class.active]="from==='en'" (click)="from='en'; onTextChange(text)">
+                <button class="btnFrom" [class.active]="from()==='en'" (click)="setFrom('en')">
                     English
                 </button>
-                <button class="btnFrom" [class.active]="from==='uz'" (click)="from='uz'; onTextChange(text)">
+                <button class="btnFrom" [class.active]="from()==='uz'" (click)="setFrom('uz')">
                     Uzbek
                 </button>
-                <button class="btnFrom" [class.active]="from==='ru'" (click)="from='ru'; onTextChange(text)">
+                <button class="btnFrom" [class.active]="from()==='ru'" (click)="setFrom('ru')">
                     Russian
                 </button>
-                <button class="btnFrom" [class.active]="from==='fr'" (click)="from='fr'; onTextChange(text)">
+                <button class="btnFrom" [class.active]="from()==='fr'" (click)="setFrom('fr')">
                     French
                 </button>
             </div>
         </div>
-        <div class="w-[50%] h-[50px] flex justify-start pl-5">
+        <button class="cursor-pointer" (click)="ReverseText()"><i class="pi pi-arrow-right-arrow-left"></i></button>
+        <div class="w-[50%] h-[50px] flex justify-center">
             <div class="w-[300px] flex justify-between">
-                <button class="btnTo" [class.active]="to==='en'" (click)="to='en'; onTextChange(text)">
+                <button class="btnTo" [class.active]="to()==='en'" (click)="setTo('en')">
                     English
                 </button>
-                <button class="btnTo" [class.active]="to==='uz'" (click)="to='uz'; onTextChange(text)">
+                <button class="btnTo" [class.active]="to()==='uz'" (click)="setTo('uz')">
                     Uzbek
                 </button>
-                <button class="btnTo" [class.active]="to==='ru'" (click)="to='ru'; onTextChange(text)">
+                <button class="btnTo" [class.active]="to()==='ru'" (click)="setTo('ru')">
                     Russian
                 </button>
-                <button class="btnTo" [class.active]="to==='fr'" (click)="to='fr'; onTextChange(text)">
+                <button class="btnTo" [class.active]="to()==='fr'" (click)="setTo('fr')">
                     French
                 </button>
             </div>
@@ -38,10 +39,9 @@
     </div>
 
     <div class="flex gap-x-2 items-center">
-        <textarea [(ngModel)]="text" (ngModelChange)="onTextChange($event)" rows="5" placeholder="Enter a text"
-            class="min-w-[500px] min-h-[140px] border border-gray-300 p-2.5 rounded-[10px]">
+        <textarea [(ngModel)]="text" (ngModelChange)="onTextChange()" rows="5" placeholder="Enter a text"
+            class="min-w-[500px] min-h-[140px] text-[16px] border border-gray-300 p-2.5 rounded-[10px]">
     </textarea>
-        <!-- <button class="cursor-pointer" (click)="ReverseText()"><img class="w-[50px] bg-white" src="./reverseImg.avif" alt="reverse image" (click)="ReverseText(text, result)"></button> -->
-        <p class="border min-h-[140px] border-gray-300 min-w-[500px] p-2.5 rounded-[10px]">{{ result }}</p>
+        <p class="border min-h-[140px] border-gray-300 min-w-[500px] p-2.5 rounded-[10px]">{{ result() }}</p>
     </div>
 </div>

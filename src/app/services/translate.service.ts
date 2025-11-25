@@ -4,7 +4,6 @@ import { HttpClient } from '@angular/common/http';
 @Injectable({
     providedIn: 'root'
 })
-
 export class TranslateService {
     private url = 'https://google-translate113.p.rapidapi.com/api/v1/translator/text';
     private headers = {
@@ -21,7 +20,7 @@ export class TranslateService {
             to,
             text
         };
-        // console.log(body);
+        console.log(body);
         return this.http.post(this.url, body, { headers: this.headers });
     }
 }

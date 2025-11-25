@@ -1,9 +1,9 @@
 import { TranslateService } from './../../services/translate.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { Subject } from 'rxjs';
+import { Component, signal, WritableSignal } from '@angular/core';
 
+type Lang = 'auto' | 'en' | 'uz' | 'ru' | 'fr';
 @Component({
   selector: 'app-translate',
   standalone: true,
@@ -12,37 +12,45 @@ import { Subject } from 'rxjs';
   styleUrls: ['./translate.css']
 })
 export class Translate {
-  text = '';
-  from = 'auto';
-  to = 'en';
-  result = '';
-
-  private textChanged = new Subject<string>();
+  text: WritableSignal<string> = signal('');
+  result: WritableSignal<string> = signal('');
+  from: WritableSignal<Lang> = signal('auto');
+  to: WritableSignal<Lang> = signal('en');
 
   constructor(private translateService: TranslateService) { }
 
-  onTextChange(value: string) {
-    this.textChanged.next(value);
-
-    if (this.text.length === 0) {
-      this.result = this.text;
-    }
-
-    this.translateService.translateText(this.text, this.from, this.to)
+  setFrom(lang: Lang) {
+    this.from.set(lang);
+    this.onTextChange();
+  }
+  setTo(lang: Lang) {
+    this.to.set(lang);
+    this.onTextChange();
+  }
+  onTextChange() {
+    this.translateService.translateText(this.text(), this.from(), this.to())
       .subscribe({
         next: (res: any) => {
-          this.result = res.trans;
-          console.log(res);
+          this.result.set(res.trans);
+          // console.log(res);
         },
         error: (err) => {
-          console.error(err);
+          console.error("Error from server" + err);
         }
       });
   }
-  // ReverseText() {
-  //   const temp = this.text;
-  //   this.text = this.result;
-  //   this.result = temp;
-  //   this.onTextChange(temp);
-  // }
+  ReverseText() {
+    const tempText = this.text();
+    const tempResult = this.result();
+    const tempTo = this.to();
+    const tempFrom = this.from();
+
+    this.text.set(tempResult);
+    this.result.set(tempText);
+    this.to.set(tempFrom);
+    this.from.set(tempTo);
+
+    this.onTextChange();
+  }
+
 }
